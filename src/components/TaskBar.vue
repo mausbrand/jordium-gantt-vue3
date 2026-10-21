@@ -3151,7 +3151,13 @@ const shouldRenderAvatarOutside = computed(() => {
 
 // 计算 resize-handle 的样式
 const resizeHandleStyle = computed(() => {
-  const width = Math.min(barConfig.value.resizeHandleWidth ?? 5, 15) // 最大15px
+  // PATCH (viur): on a narrow bar the two handles covered the whole bar - with the 2px border
+  // and `box-sizing: border-box` a 10px bar has 6px inside, two 5px handles fill it and the
+  // right one lies on top in the middle. Grabbing the bar resized it instead of moving it, also
+  // with a real mouse. Each handle now takes at most a third of the inside, the middle third
+  // stays the move area.
+  const inside = Math.max(0, taskBarWidth.value - 4)
+  const width = Math.min(actualHandleWidth.value, inside / 3)
   return {
     width: `${width}px`,
   }

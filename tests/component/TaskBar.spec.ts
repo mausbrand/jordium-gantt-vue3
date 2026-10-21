@@ -362,3 +362,88 @@ describe('TaskBar - moving keeps the bar width (VIUR PATCH)', () => {
     wrapper.unmount()
   })
 })
+
+/**
+ * VIUR PATCH: a narrow bar must stay movable.
+ *
+ * Both resize handles sit inside the bar's padding box. With a 2px border on each side and the
+ * host's `box-sizing: border-box`, a 10px bar has a 6px padding box, and two 5px handles cover all
+ * of it - the right handle lies on top in the middle. Grabbing the middle resized the bar instead
+ * of moving it. happy-dom does no layout, so the hit test is rebuilt from the inline widths.
+ */
+describe('TaskBar - a narrow bar moves by the drag distance (VIUR PATCH)', () => {
+  const BORDER = 2
+
+  let timelineStub: HTMLElement
+  beforeEach(() => {
+    timelineStub = document.createElement('div')
+    timelineStub.className = 'timeline'
+    document.body.appendChild(timelineStub)
+  })
+  afterEach(() => {
+    timelineStub.remove()
+  })
+
+  /** 8 hours on a 30px day column, as in the booking gantt: a 10px bar. */
+  const task: Partial<Task> = {
+    id: 1,
+    name: 'Bedarf',
+    startDate: '2026-07-20 08:00',
+    endDate: '2026-07-20 16:00',
+    progress: 0,
+  }
+
+  /**
+   * The element a pointer at `x` (px from the bar's left border edge) lands on. Handles are
+   * absolutely placed in the padding box; the right one comes later in the DOM with the same
+   * z-index and therefore wins where both overlap. Everything else is the move area.
+   */
+  function hitAt(wrapper: ReturnType<typeof mount>, x: number): Element {
+    const barWidth = px(wrapper, '.task-bar', 'width')
+    const left = wrapper.find('.resize-handle-left').element as HTMLElement
+    const right = wrapper.find('.resize-handle-right').element as HTMLElement
+    const inner = x - BORDER
+    const paddingWidth = barWidth - 2 * BORDER
+    if (inner >= paddingWidth - parseFloat(right.style.width)) return right
+    if (inner < parseFloat(left.style.width)) return left
+    return wrapper.find('.task-bar-content').element
+  }
+
+  it('moves a 10px bar grabbed in the middle by the full distance', async () => {
+    const wrapper = mountBar({ task, allowDragAndResize: true, dayWidth: 30 })
+    const width = px(wrapper, '.task-bar', 'width')
+    expect(width).toBe(10) // sonst prueft der Test nicht den schmalen Balken
+
+    const grab = hitAt(wrapper, width / 2)
+    grab.dispatchEvent(new MouseEvent('mousedown', { clientX: 0, clientY: 0, bubbles: true }))
+    // 30px = ein Tag
+    document.dispatchEvent(new MouseEvent('mousemove', { clientX: 30, clientY: 0, bubbles: true }))
+    document.dispatchEvent(new MouseEvent('mouseup', { clientX: 30, clientY: 0, bubbles: true }))
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.emitted('resize-end')).toBeUndefined()
+    const moved = (wrapper.emitted('drag-end') as Task[][] | undefined)?.at(-1)?.[0]
+    expect(moved?.startDate).toBe('2026-07-21 08:00')
+    expect(moved?.endDate).toBe('2026-07-21 16:00')
+    wrapper.unmount()
+  })
+
+  it('keeps a resize handle at each edge of a narrow bar', () => {
+    const wrapper = mountBar({ task, allowDragAndResize: true, dayWidth: 30 })
+    const width = px(wrapper, '.task-bar', 'width')
+
+    expect(hitAt(wrapper, BORDER).classList.contains('resize-handle-left')).toBe(true)
+    expect(hitAt(wrapper, width - BORDER - 0.5).classList.contains('resize-handle-right')).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('leaves the handles of a wide bar at the configured width', () => {
+    const wrapper = mountBar({
+      task: { ...task, endDate: '2026-07-23 16:00' },
+      allowDragAndResize: true,
+      dayWidth: 30,
+    })
+    expect((wrapper.find('.resize-handle-left').element as HTMLElement).style.width).toBe('5px')
+    wrapper.unmount()
+  })
+})
