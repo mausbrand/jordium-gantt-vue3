@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.14.5] - 2026-10-13
+
+### Changed
+- 🔧 优化：Taskbar组件、GanttToolbar以及连线样式优化
+- 🔧 Optimized: TaskBar component, GanttToolbar, and GanttLink styles.
+
+## [1.14.3] - 2026-10-12
+
+### Fixed
+- 🔧 修复：修复 src/utils/predecessorUtils.ts 中 createLocalDate() 对非法日期输入返回 Invalid Date（truthy）而非 null 的问题
+- 🔧 Fixed: Corrected the behavior of createLocalDate() in src/utils/predecessorUtils.ts to return null instead of Invalid Date for invalid date inputs.
+
+## [1.14.2] - 2026-10-12
+
+### Added
+- 🎉 新增：TaskList 行拖拽分带放置判定（叶子行可建立首个子级）
+- 🎉 新增：定时器句柄类型统一（DatePicker / TaskBar / Timeline）
+- 🎉 新增：新增：GanttToolbar ResizeObserver 守卫：observe() 前增加 instanceof HTMLElement 检查（uni-app/webview 混合渲染下 ref 可能为非元素对象）
+- 🎉 新增：`TaskBarConfig.titlePosition` 新增 `'right'` 取值，支持任务标题渲染在任务条右侧外部；资源视图车道堆叠开启时会自动降级为 `'inside'`，避免遮挡同一泳道内的相邻任务
+- 🎉 Added: TaskList now supports row drag-and-drop with band placement determination (leaf rows can establish the first child).
+- 🎉 Added: Timer handle types unified (DatePicker / TaskBar / Timeline).
+- 🎉 Added: GanttToolbar now includes a ResizeObserver guard: an instanceof HTMLElement check is added before calling observe() (in uni-app/webview mixed rendering, ref may be a non-element object).
+- 🎉 Added: `TaskBarConfig.titlePosition` gained a new `'right'` value to render the task title outside the bar on the right; in Resource View, this automatically downgrades to `'inside'` when lane stacking is enabled, to avoid covering the adjacent task sharing the same lane
+
+## [1.14.0] - 2026-09-04
+
+### Added
+- 🎉 新增：`ResourceUsageView` 支持自定义工作日历（节假日/调休/请假），新增 `resolveWorkingMinutes`/`workCalendarExceptions`/`dailyCapacityHours` 属性及 `createWorkCalendarResolver` 工具函数，未配置时行为与升级前完全一致
+- 🎉 新增：`GanttChart` 新增顶层 `workCalendarExceptions` 属性，与 `ResourceUsageView` 共用同一份工作日历例外表；仅其中"整天 + 未指定 `resourceIds`"的记录会驱动 `Timeline`/`CalendarView`/`ResourceUsageView` 共享表头的周末灰色展示，`resourceUsageProps.workCalendarExceptions` 可单独覆盖以仅影响该视图的工时数值计算
+- 🎉 新增：`ResourceUsageView` 支持资源专属请假/停机单元格样式（`resourceOffOrLeaveLevel`），复用已有的 `resolveWorkingMinutes`/`workCalendarExceptions` 计算结果，仅 `scale === 'day'` 时对"某资源当天有效工作占比为 0 且非公司级共享周末"的单元格标记为 `'full'`；新增 `resourceOffOrLeaveColor`（默认内置淡紫色）与 `showResourceOffOrLeaveStyle`（默认 `true`）两个 `ResourceUsageView` 属性
+- 🎉 Added: `ResourceUsageView` supports custom work calendars (holidays/makeup workdays/leave) via new `resolveWorkingMinutes`/`workCalendarExceptions`/`dailyCapacityHours` properties and a `createWorkCalendarResolver` utility; default behavior is unchanged when not configured
+- 🎉 Added: `GanttChart` gained a new top-level `workCalendarExceptions` property, sharing the same exception table with `ResourceUsageView`; only "full-day + no `resourceIds`" entries drive the shared weekend gray-out header across `Timeline`/`CalendarView`/`ResourceUsageView`, and `resourceUsageProps.workCalendarExceptions` can be set separately to affect only that view's numeric calculation
+- 🎉 Added: `ResourceUsageView` supports a resource-specific leave/downtime cell style (`resourceOffOrLeaveLevel`), reusing the existing `resolveWorkingMinutes`/`workCalendarExceptions` calculation result; when `scale === 'day'`, cells where a resource's effective working ratio for the day is `0` and the day is not a company-wide shared weekend are marked `'full'`. Added two new `ResourceUsageView` properties: `resourceOffOrLeaveColor` (built-in light purple default) and `showResourceOffOrLeaveStyle` (default `true`)
+
+### Changed
+- ⚠️ 依赖变更：PDF 导出功能的截图依赖由 `html2canvas` 替换为 `html-to-image`，导出效果与调用方式保持一致
+- ⚠️ Changed: Replaced the `html2canvas` dependency with `html-to-image` for PDF export screenshots; export behavior and usage remain the same
+
 ## [1.13.5] - 2026-08-16
 
 ### Added

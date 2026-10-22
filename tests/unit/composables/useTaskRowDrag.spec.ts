@@ -47,4 +47,17 @@ describe('useTaskRowDrag – Drop-Position beim Hover', () => {
     expect(onDragOver).toHaveBeenCalledWith(group, 'child')
     expect(drag.dragState.value.dropPosition).toBe('child')
   })
+
+  it('eigener Nachfahre ist kein Drop-Ziel', () => {
+    const onDragOver = vi.fn()
+    const drag = useTaskRowDrag({ enabled: true, onDragOver })
+    const child = createTask({ id: 2 })
+    drag.dragState.value.isDragging = true
+    drag.dragState.value.draggedTask = createParentTask({ id: 1, children: [child] })
+
+    drag.handleDragOver(child, ...overRow())
+
+    expect(drag.dragState.value.dropTargetTask).toBeNull()
+    expect(onDragOver).not.toHaveBeenCalled()
+  })
 })

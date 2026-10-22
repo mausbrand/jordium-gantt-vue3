@@ -899,5 +899,61 @@
       "🔧 Fixed: Incorrect same-resource task conflict detection",
       "<span style=\"font-weight: bold; color: #f00;\">Special thanks to hankzhang1688@gitee / tombstonedguy@github for their use and feedback</span>"
     ]
+  },
+  {
+    "version": "1.14.0",
+    "date": "2026-09-04",
+    "notes": [
+      "🎉 新增：`ResourceUsageView` 支持自定义工作日历（节假日/调休/请假），新增 `resolveWorkingMinutes`/`workCalendarExceptions`/`dailyCapacityHours` 属性及 `createWorkCalendarResolver` 工具函数，未配置时行为与升级前完全一致",
+      "🎉 新增：`GanttChart` 新增顶层 `workCalendarExceptions` 属性，与 `ResourceUsageView` 共用同一份工作日历例外表；仅其中\"整天 + 未指定 `resourceIds`\"的记录会驱动 `Timeline`/`CalendarView`/`ResourceUsageView` 共享表头的周末灰色展示，`resourceUsageProps.workCalendarExceptions` 可单独覆盖以仅影响该视图的工时数值计算",
+      "🎉 新增：`ResourceUsageView` 支持资源专属请假/停机单元格样式",
+      "🎉 新增：新增 `resourceOffOrLeaveColor`（默认内置淡紫色）与 `showResourceOffOrLeaveStyle`（默认 `true`）两个 `ResourceUsageView` 属性",
+      "⚠️ 依赖变更：PDF 导出功能的截图依赖由 `html2canvas` 替换为 `html-to-image`，导出效果与调用方式保持一致",
+      "🔧 修复：资源利用率视图`今日`样式与任务视图保持一致",
+      "<span style=\"font-weight: bold; color: #f00;\">特别感谢hankzhang1688@gitee / GVLLIFESTYLE@github的使用与反馈</span>",
+      "🎉 Added: `ResourceUsageView` now supports custom work calendars (holidays/adjusted workdays/leaves), with new properties `resolveWorkingMinutes`, `workCalendarExceptions`, `dailyCapacityHours`, and the utility function `createWorkCalendarResolver`. When not configured, behavior remains identical to pre-upgrade.",
+      "🎉 Added: `GanttChart` now includes a top-level `workCalendarExceptions` property, sharing the same work calendar exceptions table with `ResourceUsageView`. Only records with \"whole day + unspecified `resourceIds`\" will drive the weekend gray display in `Timeline`/`CalendarView`/`ResourceUsageView`. `resourceUsageProps.workCalendarExceptions` can be used to override and only affect the working hours calculation in that view.",
+      "🎉 Added: `ResourceUsageView` now supports resource-specific leave/downtime cell styling",
+      "🎉 Added: New `resourceOffOrLeaveColor` (default light purple) and `showResourceOffOrLeaveStyle` (default `true`) properties for `ResourceUsageView`",
+      "⚠️ Dependency Change: The screenshot dependency for PDF export has been changed from `html2canvas` to `html-to-image`, with export effects and usage remaining consistent",
+      "🔧 Fixed: The 'Today' style in the Resource Usage view now matches the task view",
+      "<span style=\"font-weight: bold; color: #f00;\">Special thanks to hankzhang1688@gitee / GVLLIFESTYLE@github for their use and feedback</span>"
+    ]
+  },
+  {
+    "version": "1.14.2",
+    "date": "2026-10-12",
+    "notes": [
+      "🎉 新增：TaskList 行拖拽分带放置判定（叶子行可建立首个子级）",
+      "🎉 新增：定时器句柄类型统一（DatePicker / TaskBar / Timeline）",
+      "🎉 新增：GanttToolbar ResizeObserver 守卫：observe() 前增加 instanceof HTMLElement 检查（uni-app/webview 混合渲染下 ref 可能为非元素对象）",
+      "🎉 新增：`TaskBarConfig.titlePosition` 新增 `'right'` 取值，支持任务标题渲染在任务条右侧外部；资源视图车道堆叠开启时会自动降级为 `'inside'`，避免遮挡同一泳道内的相邻任务",
+      "<span style=\"font-weight: bold; color: #f00;\">特别感谢qiuchengw@gitee的代码贡献</span>",
+      "<span style=\"font-weight: bold; color: #f00;\">特别感谢YQ6494@gitee的使用和反馈</span>",
+      "🎉 Added: TaskList now supports row drag-and-drop with band placement determination (leaf rows can establish the first child).",
+      "🎉 Added: Timer handle types unified (DatePicker / TaskBar / Timeline).",
+      "🎉 Added: GanttToolbar now includes a ResizeObserver guard: an instanceof HTMLElement check is added before calling observe() (in uni-app/webview mixed rendering, ref may be a non-element object).",
+      "🎉 Added: `TaskBarConfig.titlePosition` gained a new `'right'` value to render the task title outside the bar on the right; in Resource View, this automatically downgrades to `'inside'` when lane stacking is enabled, to avoid covering the adjacent task sharing the same lane",
+      "<span style=\"font-weight: bold; color: #f00;\">Special thanks to qiuchengw@gitee for their code contribution</span>",
+      "<span style=\"font-weight: bold; color: #f00;\">Special thanks to YQ6494@gitee for their usage and feedback</span>"
+    ]
+  },
+  {
+    "version": "1.14.3",
+    "date": "2026-10-12",
+    "notes": [
+      "🔧 修复：修复 src/utils/predecessorUtils.ts 中 createLocalDate() 对非法日期输入返回 Invalid Date（truthy）而非 null 的问题",
+      "<span style=\"font-weight: bold; color: #f00;\">特别感谢yuren0312@gitee的代码贡献</span>",
+      "🔧 Fixed: Corrected the behavior of createLocalDate() in src/utils/predecessorUtils.ts to return null instead of Invalid Date for invalid date inputs.",
+      "<span style=\"font-weight: bold; color: #f00;\">Special thanks to yuren0312@gitee for their code contribution</span>"
+    ]
+  },
+  {
+    "version": "1.14.5",
+    "date": "2026-10-13",
+    "notes": [
+      "🔧 优化：Taskbar组件、GanttToolbar以及连线样式优化",
+      "🔧 Optimized: TaskBar component, GanttToolbar, and GanttLink styles."
+    ]
   }
 ]
