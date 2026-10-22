@@ -1,6 +1,7 @@
 <template>
   <div class="gantt-calendar-view" :class="{ 'is-disabled': disabled }">
-    <div class="gantt-calendar-toolbar">
+    <!-- PATCH (viur): Leiste abschaltbar, giiix baut die Navigation selbst -->
+    <div v-if="showToolbar" class="gantt-calendar-toolbar">
       <div class="gantt-calendar-nav">
         <button type="button" class="gantt-calendar-nav-btn" :title="prevLabel" @click="goToPrev">
           ‹
@@ -145,6 +146,8 @@ interface Props {
   taskCardOpacity?: number
   /** v1.13.0 日/周视图任务卡片左侧强调条宽度（px） */
   taskAccentWidth?: number
+  /** PATCH (viur): eigene Leiste (Blättern, Heute, Datum) zeigen; false, wenn der Aufrufer navigiert */
+  showToolbar?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -160,6 +163,7 @@ const props = withDefaults(defineProps<Props>(), {
   allDayLabel: '全天',
   taskCardOpacity: 0.18,
   taskAccentWidth: 5,
+  showToolbar: true,
 })
 
 const emit = defineEmits<{

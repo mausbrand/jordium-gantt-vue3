@@ -286,7 +286,8 @@ const blockStyle = (block: TimedBlockLayout) => {
     left: `${left}px`,
     width: `${block.width}px`,
     borderLeftWidth: `${props.taskAccentWidth}px`,
-    borderLeftColor: accent,
+    // PATCH (viur): eigener Randton, siehe Task.accentColor
+    borderLeftColor: block.task.accentColor || accent,
     backgroundColor: `color-mix(in srgb, ${accent} ${opacityPercent}%, transparent)`,
   }
 }

@@ -13,7 +13,7 @@
             v-for="task in tasks"
             :key="task.id"
             class="gantt-calendar-more-popover-item"
-            :style="{ borderLeftColor: task.barColor || 'var(--gantt-primary)' }"
+            :style="{ borderLeftColor: task.accentColor || task.barColor || 'var(--gantt-primary)' }"
             @click="$emit('task-click', task, $event)"
           >
             {{ task.name }}

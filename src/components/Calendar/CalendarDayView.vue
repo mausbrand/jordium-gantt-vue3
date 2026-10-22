@@ -213,7 +213,8 @@ const taskBlockStyle = (task: Task, index: number) => {
     left: `${left}px`,
     width: `${Math.max(columnWidth - 2, 0)}px`,
     borderLeftWidth: `${props.taskAccentWidth}px`,
-    borderLeftColor: accent,
+    // PATCH (viur): eigener Randton, siehe Task.accentColor
+    borderLeftColor: task.accentColor || accent,
     backgroundColor: `color-mix(in srgb, ${accent} ${opacityPercent}%, transparent)`,
   }
 }

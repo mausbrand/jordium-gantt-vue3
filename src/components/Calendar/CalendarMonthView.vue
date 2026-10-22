@@ -32,7 +32,11 @@
               :key="task.id"
               class="gantt-calendar-task-chip"
               :class="{ 'is-task-dragging': draggingTaskId === task.id }"
-              :style="{ backgroundColor: task.barColor || 'var(--gantt-primary)' }"
+              :style="{
+                backgroundColor: task.barColor || 'var(--gantt-primary)',
+                // PATCH (viur): linker Rand in accentColor, siehe Task.accentColor
+                ...(task.accentColor ? { borderLeft: `4px solid ${task.accentColor}` } : {}),
+              }"
               :title="task.name"
               @mousedown="handleTaskMouseDown(task, day.date, $event)"
             >
@@ -44,7 +48,8 @@
               class="gantt-calendar-more-trigger"
               @click.stop="openMorePopover(day.date, $event)"
             >
-              +{{ tasksForDay(day.date).length - 3 }} 更多
+              <!-- PATCH (viur): ohne festen chinesischen Text, die Zahl allein sagt genug -->
+              +{{ tasksForDay(day.date).length - 3 }}
             </button>
           </div>
         </div>
