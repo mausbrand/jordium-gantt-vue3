@@ -14,7 +14,7 @@
 
     <div class="gantt-calendar-week-allday-row" v-if="hasAnyAllDayTask">
       <div class="gantt-calendar-hour-label-placeholder gantt-calendar-allday-label">
-        {{ allDayLabel }}
+        {{ allDayText }}
       </div>
       <div
         v-for="day in weekDays"
@@ -29,7 +29,7 @@
           :title="task.name"
           @click="emit('task-click', task, $event)"
         >
-          {{ task.name }} - {{ allDayLabel }}
+          {{ task.name }} - {{ allDayText }}
         </div>
       </div>
     </div>
@@ -94,6 +94,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import CalendarSelectionLayer from './CalendarSelectionLayer.vue'
+import { useI18n } from '../../composables/useI18n'
 import { useCalendarSelection } from '../../composables/useCalendarSelection'
 import { useCalendarTaskDrag } from '../../composables/useCalendarTaskDrag'
 import {
@@ -139,10 +140,13 @@ const props = withDefaults(defineProps<Props>(), {
   tasks: () => [],
   selectionMinuteStep: 15,
   disabled: false,
-  allDayLabel: '全天',
   taskCardOpacity: 0.18,
   taskAccentWidth: 5,
 })
+
+// PATCH (viur): Text aus der Übersetzung statt fest auf Chinesisch
+const { t } = useI18n()
+const allDayText = computed(() => props.allDayLabel ?? t.value.calendar.allDay)
 
 const emit = defineEmits<{
   'selection-complete': [range: CalendarSelectionDraft]

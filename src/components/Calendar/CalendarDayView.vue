@@ -1,17 +1,17 @@
 <template>
   <div class="gantt-calendar-day-view">
     <div class="gantt-calendar-allday-row" v-if="allDayTasks.length">
-      <div class="gantt-calendar-allday-label">{{ allDayLabel }}</div>
+      <div class="gantt-calendar-allday-label">{{ allDayText }}</div>
       <div class="gantt-calendar-allday-chips">
         <div
           v-for="task in allDayTasks"
           :key="task.id"
           class="gantt-calendar-task-chip"
           :style="{ backgroundColor: task.barColor || 'var(--gantt-primary)' }"
-          :title="`${task.name} - ${allDayLabel}`"
+          :title="`${task.name} - ${allDayText}`"
           @click="emit('task-click', task, $event)"
         >
-          {{ task.name }} - {{ allDayLabel }}
+          {{ task.name }} - {{ allDayText }}
         </div>
       </div>
     </div>
@@ -72,6 +72,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import CalendarSelectionLayer from './CalendarSelectionLayer.vue'
+import { useI18n } from '../../composables/useI18n'
 import { useCalendarSelection } from '../../composables/useCalendarSelection'
 import { useCalendarTaskDrag } from '../../composables/useCalendarTaskDrag'
 import {
@@ -117,10 +118,13 @@ const props = withDefaults(defineProps<Props>(), {
   tasks: () => [],
   selectionMinuteStep: 15,
   disabled: false,
-  allDayLabel: '全天',
   taskCardOpacity: 0.18,
   taskAccentWidth: 5,
 })
+
+// PATCH (viur): Text aus der Übersetzung statt fest auf Chinesisch
+const { t } = useI18n()
+const allDayText = computed(() => props.allDayLabel ?? t.value.calendar.allDay)
 
 const emit = defineEmits<{
   'selection-complete': [range: CalendarSelectionDraft]

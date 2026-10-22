@@ -22,7 +22,7 @@
   </template>
   <div v-if="rect" class="gantt-calendar-selection-layer" :class="stateClass" :style="layerStyle">
     <span v-if="state === 'rejected'" class="gantt-calendar-selection-hint">
-      {{ rejectedText }}
+      {{ rejectedLabel }}
     </span>
   </div>
 </template>
@@ -30,6 +30,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { StyleValue } from 'vue'
+import { useI18n } from '../../composables/useI18n'
 
 /**
  * CalendarSelectionLayer - 拖拽选区高亮渲染层
@@ -75,8 +76,11 @@ const props = withDefaults(defineProps<Props>(), {
   width: 0,
   indicatorWidth: 4,
   state: 'active',
-  rejectedText: '该时段不可选择',
 })
+
+// PATCH (viur): Text aus der Übersetzung statt fest auf Chinesisch
+const { t } = useI18n()
+const rejectedLabel = computed(() => props.rejectedText ?? t.value.calendar.rejected)
 
 const stateClass = computed(() => ({
   'is-rejected': props.state === 'rejected',

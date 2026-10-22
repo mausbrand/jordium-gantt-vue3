@@ -39,6 +39,8 @@ export interface Task {
   // PATCH (viur): eigene Farbe fuer den linken Rand der Kalender-Karten, getrennt von barColor -
   // giiix faerbt die Karte nach dem Kunden und den Rand nach dem Status des Projekts.
   accentColor?: string
+  // PATCH (viur): Zeilen des Tooltips der Kalender-Balken (Beschriftung, Wert) unter dem Namen
+  tooltipRows?: { label: string; value: string }[]
   // v1.9.0 资源占用比例
   resources?: Resource[] // 资源分配列表，包含占比信息
   // 支持自定义属性 - 使用 unknown 允许任意类型

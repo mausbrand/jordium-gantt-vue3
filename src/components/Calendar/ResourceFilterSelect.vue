@@ -21,7 +21,7 @@
         }}</span>
       </span>
       <span class="gantt-resource-filter-label">{{
-        selectedResource ? selectedResource.name : placeholder
+        selectedResource ? selectedResource.name : placeholderText
       }}</span>
       <span class="gantt-resource-filter-arrow">▾</span>
     </button>
@@ -37,7 +37,7 @@
         :class="{ 'is-active': modelValue === null || modelValue === undefined }"
         @click="selectOption(null)"
       >
-        {{ placeholder }}
+        {{ placeholderText }}
       </li>
       <li
         v-for="res in resources"
@@ -65,6 +65,7 @@
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { Resource } from '../../models/classes/Resource'
+import { useI18n } from '../../composables/useI18n'
 
 interface Props {
   resources: Resource[]
@@ -77,9 +78,12 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   resources: () => [],
   modelValue: null,
-  placeholder: '请选择资源',
   disabled: false,
 })
+
+// PATCH (viur): Text aus der Übersetzung statt fest auf Chinesisch
+const { t } = useI18n()
+const placeholderText = computed(() => props.placeholder ?? t.value.calendar.selectResource)
 
 const emit = defineEmits<{
   'update:modelValue': [value: string | number | null]

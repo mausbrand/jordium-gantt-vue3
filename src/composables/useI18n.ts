@@ -6,6 +6,18 @@ export type Locale = 'zh-CN' | 'en-US' | 'de-DE'
 // 多语言配置
 const messages = {
   'zh-CN': {
+    // PATCH (viur): Texte des Kalenders, vorher fest im Code
+    calendar: {
+      allDay: '全天',
+      prevDay: '上一天',
+      prevWeek: '上一周',
+      prevMonth: '上一月',
+      nextDay: '下一天',
+      nextWeek: '下一周',
+      nextMonth: '下一月',
+      rejected: '该时段不可选择',
+      selectResource: '请选择资源',
+    },
     dateNotSet: '未设置',
     // TaskList Header
     taskName: '任务名称',
@@ -388,6 +400,18 @@ const messages = {
     },
   },
   'en-US': {
+    // PATCH (viur): calendar texts, previously hard-coded
+    calendar: {
+      allDay: 'All day',
+      prevDay: 'Previous day',
+      prevWeek: 'Previous week',
+      prevMonth: 'Previous month',
+      nextDay: 'Next day',
+      nextWeek: 'Next week',
+      nextMonth: 'Next month',
+      rejected: 'This time slot cannot be selected',
+      selectResource: 'Select a resource',
+    },
     dateNotSet: 'Not set',
     // TaskList Header
     taskName: 'Task Name',
@@ -780,6 +804,18 @@ const messages = {
     },
   },
   'de-DE': {
+    // PATCH (viur): Texte des Kalenders, vorher fest im Code
+    calendar: {
+      allDay: 'Ganztägig',
+      prevDay: 'Vorheriger Tag',
+      prevWeek: 'Vorherige Woche',
+      prevMonth: 'Vorheriger Monat',
+      nextDay: 'Nächster Tag',
+      nextWeek: 'Nächste Woche',
+      nextMonth: 'Nächster Monat',
+      rejected: 'Dieser Zeitraum ist nicht wählbar',
+      selectResource: 'Ressource wählen',
+    },
     dateNotSet: 'Nicht gesetzt',
     // TaskList Header
     taskName: 'Aufgabenname',

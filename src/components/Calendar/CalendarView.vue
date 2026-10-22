@@ -6,7 +6,9 @@
         <button type="button" class="gantt-calendar-nav-btn" :title="prevLabel" @click="goToPrev">
           ‹
         </button>
-        <button type="button" class="gantt-calendar-today-btn" @click="goToToday">今天</button>
+        <button type="button" class="gantt-calendar-today-btn" @click="goToToday">
+          {{ t.today }}
+        </button>
         <button type="button" class="gantt-calendar-nav-btn" :title="nextLabel" @click="goToNext">
           ›
         </button>
@@ -46,7 +48,7 @@
         :resource-id="selectedResourceIdInternal ?? undefined"
         :selection-minute-step="selectionMinuteStep"
         :disabled="disabled"
-        :all-day-label="allDayLabel"
+        :all-day-label="allDayText"
         :task-card-opacity="taskCardOpacity"
         :task-accent-width="taskAccentWidth"
         :on-before-select="onBeforeSelect"
@@ -69,7 +71,7 @@
         :resource-id="selectedResourceIdInternal ?? undefined"
         :selection-minute-step="selectionMinuteStep"
         :disabled="disabled"
-        :all-day-label="allDayLabel"
+        :all-day-label="allDayText"
         :task-card-opacity="taskCardOpacity"
         :task-accent-width="taskAccentWidth"
         @selection-complete="handleSelectionComplete"
@@ -89,6 +91,7 @@
         :work-calendar-exceptions="workCalendarExceptions"
         :resource-id="selectedResourceIdInternal ?? undefined"
         :disabled="disabled"
+        :show-time-cursor="showTimeCursor"
         @selection-complete="handleSelectionComplete"
         @selection-cancel="handleSelectionCancel"
         @task-click="handleTaskClick"
@@ -110,6 +113,7 @@ import CalendarWeekView from './CalendarWeekView.vue'
 import CalendarMonthView from './CalendarMonthView.vue'
 import DatePicker from '../DatePicker.vue'
 import ResourceFilterSelect from './ResourceFilterSelect.vue'
+import { useI18n } from '../../composables/useI18n'
 import type {
   WorkingHoursConfig,
   CalendarScale,
@@ -154,6 +158,8 @@ interface Props {
   taskAccentWidth?: number
   /** PATCH (viur): eigene Leiste (Blättern, Heute, Datum) zeigen; false, wenn der Aufrufer navigiert */
   showToolbar?: boolean
+  /** PATCH (viur): Datum unter dem Cursor als Badge zeigen, wie showTimeCursor am Gantt (nur Monatsansicht) */
+  showTimeCursor?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -166,10 +172,10 @@ const props = withDefaults(defineProps<Props>(), {
     morning: { start: 8, end: 11 },
     afternoon: { start: 13, end: 17 },
   }),
-  allDayLabel: '全天',
   taskCardOpacity: 0.18,
   taskAccentWidth: 5,
   showToolbar: true,
+  showTimeCursor: false,
 })
 
 const emit = defineEmits<{
@@ -183,15 +189,18 @@ const emit = defineEmits<{
 }>()
 
 // 上一页/下一页按钮的 title 提示，随当前刻度变化（日/周/月）
+// PATCH (viur): Texte aus der Übersetzung statt fest auf Chinesisch
+const { t, formatYearMonth } = useI18n()
+const allDayText = computed(() => props.allDayLabel ?? t.value.calendar.allDay)
 const prevLabel = computed(() => {
-  if (scaleInternal.value === 'day') return '上一天'
-  if (scaleInternal.value === 'week') return '上一周'
-  return '上一月'
+  if (scaleInternal.value === 'day') return t.value.calendar.prevDay
+  if (scaleInternal.value === 'week') return t.value.calendar.prevWeek
+  return t.value.calendar.prevMonth
 })
 const nextLabel = computed(() => {
-  if (scaleInternal.value === 'day') return '下一天'
-  if (scaleInternal.value === 'week') return '下一周'
-  return '下一月'
+  if (scaleInternal.value === 'day') return t.value.calendar.nextDay
+  if (scaleInternal.value === 'week') return t.value.calendar.nextWeek
+  return t.value.calendar.nextMonth
 })
 
 // ------ 受控/非受控刻度 ------
@@ -244,6 +253,9 @@ const isTaskAssignedToResource = (task: Task, resource: Resource): boolean => {
  * 叶子任务上被指派」的资源（如负责人、总监等角色）在日历视图下始终显示为空。
  */
 const filteredTasks = computed(() => {
+  // PATCH (viur): ohne Ressourcen gibt es nichts zu wählen - dann alle Termine zeigen, sonst bliebe
+  // der Kalender immer leer
+  if (!props.resources.length) return props.tasks
   const resId = selectedResourceIdInternal.value
   if (resId === null || resId === undefined || resId === '') return []
   const resource = props.resources.find(r => String(r.id) === String(resId))
@@ -266,7 +278,7 @@ const filteredTasks = computed(() => {
 
 const currentLabel = computed(() => {
   const d = currentDateInternal.value
-  if (scaleInternal.value === 'month') return `${d.getFullYear()}年${d.getMonth() + 1}月`
+  if (scaleInternal.value === 'month') return formatYearMonth(d.getFullYear(), d.getMonth() + 1)
   return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`
 })
 

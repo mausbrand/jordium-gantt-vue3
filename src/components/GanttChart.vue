@@ -4355,6 +4355,8 @@ defineExpose({
   getLinkConfig: (): Required<LinkConfig> => {
     return { ...DEFAULT_LINK_CONFIG, ...currentLinkConfig.value }
   },
+  /** PATCH (viur): Auswahl im Kalender aufheben, wenn der Aufrufer statt des TaskDrawer einen eigenen Dialog öffnet */
+  clearCalendarSelection: () => calendarViewRef.value?.clearSelection(),
 })
 </script>
 
