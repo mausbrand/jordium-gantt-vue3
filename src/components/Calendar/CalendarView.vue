@@ -1,6 +1,6 @@
 <template>
   <div class="gantt-calendar-view" :class="{ 'is-disabled': disabled }">
-    <!-- PATCH (viur): Leiste abschaltbar, giiix baut die Navigation selbst -->
+    <!-- PATCH (viur): Leiste abschaltbar, die Host-App baut die Navigation selbst -->
     <div v-if="showToolbar" class="gantt-calendar-toolbar">
       <div class="gantt-calendar-nav">
         <button type="button" class="gantt-calendar-nav-btn" :title="prevLabel" @click="goToPrev">

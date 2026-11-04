@@ -37,7 +37,7 @@ export interface Task {
   // 自定义样式
   barColor?: string // 自定义TaskBar颜色，如 '#ff5733'，若不设置则使用默认颜色方案
   // PATCH (viur): eigene Farbe fuer den linken Rand der Kalender-Karten, getrennt von barColor -
-  // giiix faerbt die Karte nach dem Kunden und den Rand nach dem Status des Projekts.
+  // die Host-App faerbt die Karte nach dem Kunden und den Rand nach dem Status des Projekts.
   accentColor?: string
   // PATCH (viur): Zeilen des Tooltips der Kalender-Balken (Beschriftung, Wert) unter dem Namen
   tooltipRows?: { label: string; value: string }[]
